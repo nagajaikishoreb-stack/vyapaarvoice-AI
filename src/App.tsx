@@ -90,6 +90,7 @@ function VyapaarVoiceApp() {
           {activePage === 'voice' && (
             <VoiceAssistantView
               language={store.language}
+              aiConfigured={store.aiConfigured}
               voiceReplyEnabled={store.profile.voiceReplyEnabled}
               voiceLogs={store.voiceLogs}
               onInterpret={store.interpretVoiceCommand}

@@ -8,7 +8,7 @@ import type {
   VoiceExtractedData,
   VoiceIntentType,
 } from '../types/business';
-import { detectScriptLanguage, normalizeLanguageCode } from './languages';
+import { detectScriptLanguage, normalizeLanguageCode } from './languages.ts';
 
 export type ErrorCategory =
   | 'empty_input'
@@ -383,7 +383,7 @@ const ERROR_MESSAGES: Record<string, Record<ErrorCategory, string>> = {
     malformed_response: 'Could not process the response right now. Please try again.',
     network: 'Connection issue detected. Check your internet and tap Retry.',
     service_waking: 'The AI assistant is waking up. Please tap Retry in a moment.',
-    api_key: 'AI service configuration is missing or invalid. Check Settings > Secrets.',
+    api_key: 'AI service key is not configured yet. Add GEMINI_API_KEY in your .env file or server environment. Manual ledger features remain ready to use.',
     quota: 'AI service limit reached temporarily. Please try again shortly.',
     payload_too_large: 'The message or recording is too large. Please make it shorter.',
     no_speech: 'No clear speech was detected. Speak closer to the mic or type below.',
@@ -401,7 +401,7 @@ const ERROR_MESSAGES: Record<string, Record<ErrorCategory, string>> = {
     malformed_response: 'ఈ అభ్యర్థనను ప్రాసెస్ చేయడంలో సమస్య వచ్చింది. దయచేసి మళ్లీ ప్రయత్నించండి.',
     network: 'ఇంటర్నెట్ కనెక్షన్ సమస్య ఉంది. కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి.',
     service_waking: 'AI సేవ సిద్ధమవుతోంది. కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.',
-    api_key: 'AI సేవ కీ సెటప్ కాలేదు. దయచేసి Settings > Secrets తనిఖీ చేయండి.',
+    api_key: 'AI సేవ కీ ఇంకా సెటప్ కాలేదు. మీ .env ఫైల్ లేదా సర్వర్ ఎన్విరాన్‌మెంట్‌లో GEMINI_API_KEY చేర్చండి. మాన్యువల్ ఖాతా ఫీచర్లు యథావిధిగా పనిచేస్తాయి.',
     quota: 'AI సేవ పరిమితి తాత్కాలికంగా పూర్తయింది. కొద్దిసేపటి తర్వాత ప్రయత్నించండి.',
     payload_too_large: 'సందేశం లేదా రికార్డింగ్ చాలా పెద్దదిగా ఉంది. కొంచెం చిన్నదిగా ప్రయత్నించండి.',
     no_speech: 'మాట స్పష్టంగా వినిపించలేదు. మైక్ దగ్గర మాట్లాడండి లేదా టైప్ చేయండి.',
@@ -419,7 +419,7 @@ const ERROR_MESSAGES: Record<string, Record<ErrorCategory, string>> = {
     malformed_response: 'अभी उत्तर को प्रोसेस करने में समस्या आई। कृपया पुनः प्रयास करें।',
     network: 'नेटवर्क कनेक्शन में समस्या है। इंटरनेट जांचें और पुनः प्रयास करें।',
     service_waking: 'AI सहायक तैयार हो रहा है। कृपया कुछ सेकंड बाद पुनः प्रयास करें।',
-    api_key: 'AI सेवा कॉन्फ़िगरेशन उपलब्ध नहीं है। कृपया Settings > Secrets जांचें।',
+    api_key: 'AI सेवा कुंजी अभी सेट नहीं है। कृपया अपनी .env फ़ाइल या सर्वर एनवायरनमेंट में GEMINI_API_KEY जोड़ें। मैनुअल खाता सुविधाएँ सामान्य रूप से काम करती रहेंगी।',
     quota: 'AI सेवा की सीमा अस्थायी रूप से पूरी हो गई है। कृपया थोड़ी देर बाद प्रयास करें।',
     payload_too_large: 'संदेश या रिकॉर्डिंग बहुत बड़ी है। कृपया इसे छोटा रखें।',
     no_speech: 'स्पष्ट आवाज़ सुनाई नहीं दी। माइक के पास बोलें या नीचे टाइप करें।',
@@ -437,7 +437,7 @@ const ERROR_MESSAGES: Record<string, Record<ErrorCategory, string>> = {
     malformed_response: 'பதிலை செயலாக்க முடியவில்லை. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.',
     network: 'இணைய இணைப்பில் சிக்கல் உள்ளது. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.',
     service_waking: 'AI உதவியாளர் தயாராகிறது. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.',
-    api_key: 'AI சேவை அமைப்பு இல்லை. Settings > Secrets ஐப் பார்க்கவும்.',
+    api_key: 'AI சேவை விசை இன்னும் அமைக்கப்படவில்லை. உங்கள் .env கோப்பு அல்லது சர்வர் சூழலில் GEMINI_API_KEY ஐச் சேர்க்கவும். கைமுறை கணக்கு வசதிகள் தொடர்ந்து இயங்கும்.',
     quota: 'AI சேவை வரம்பு தற்காலிகமாக முடிந்துவிட்டது. சிறிது நேரத்தில் முயற்சிக்கவும்.',
     payload_too_large: 'செய்தி அல்லது பதிவு மிகப் பெரியது. சுருக்கமாக முயற்சிக்கவும்.',
     no_speech: 'தெளிவான பேச்சு கேட்கவில்லை. மைக் அருகில் பேசவும் அல்லது தட்டச்சு செய்யவும்.',
@@ -491,7 +491,7 @@ const ERROR_MESSAGES: Record<string, Record<ErrorCategory, string>> = {
     malformed_response: 'Response process cheyadam lo chinna issue vachindi. Malli try cheyandi.',
     network: 'Internet connection check chesi malli Retry cheyandi.',
     service_waking: 'AI assistant ready avuthundi. Konchem tarvata Retry cheyandi.',
-    api_key: 'AI service key configure avvaledu. Settings > Secrets check cheyandi.',
+    api_key: 'AI service key inka setup avaledu. Mee .env file lo GEMINI_API_KEY add cheyandi. Manual ledger features anni work avuthayi.',
     quota: 'AI limit temporary ga ayipoyindi. Konchem tarvata try cheyandi.',
     payload_too_large: 'Message leda recording chala peddadi ga undi. Konchem chinna ga try cheyandi.',
     no_speech: 'Voice clear ga vinapadaledu. Mic daggara maatladandi leda kindha type cheyandi.',

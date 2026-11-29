@@ -29,6 +29,7 @@ import {
 
 interface VoiceAssistantViewProps {
   language: LanguageMode;
+  aiConfigured?: boolean;
   voiceReplyEnabled: boolean;
   voiceLogs: VoiceInteractionLog[];
   onInterpret: (transcript: string) => Promise<ParsedVoiceCommand>;
@@ -154,6 +155,7 @@ function mapMicErrorMessage(err: unknown, language: LanguageMode): string {
 
 export const VoiceAssistantView: React.FC<VoiceAssistantViewProps> = ({
   language,
+  aiConfigured = true,
   voiceReplyEnabled,
   voiceLogs,
   onInterpret,
@@ -727,6 +729,17 @@ export const VoiceAssistantView: React.FC<VoiceAssistantViewProps> = ({
         <p className="mt-1.5 text-sm text-slate-600 max-w-lg">
           {t.voiceIntro}
         </p>
+
+        {!aiConfigured && (
+          <div
+            role="status"
+            data-testid="ai-key-notice"
+            dir="auto"
+            className="mt-4 w-full text-left px-4 py-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900"
+          >
+            {getLocalizedErrorMessage('api_key', language)}
+          </div>
+        )}
 
         {/* Prominent Animated Microphone Button */}
         <div className="relative my-7 flex items-center justify-center">

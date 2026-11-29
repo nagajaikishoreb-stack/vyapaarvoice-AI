@@ -1,8 +1,19 @@
+# Dependencies & package manager artifacts
 node_modules/
+
+# Build & test outputs
 build/
 dist/
 coverage/
+server.js
+.playwright-cli/
+
+# Environment variables & secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# OS & Logs
 .DS_Store
 *.log
-.env*
-!.env.example
+npm-debug.log*

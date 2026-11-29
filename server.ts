@@ -107,7 +107,7 @@ function formatGeminiError(err: unknown): { statusCode: number; code: string; me
   const lower = cleanMessage.toLowerCase();
   if (lower.includes('api key') || lower.includes('api_key_invalid') || lower.includes('permission_denied')) {
     code = 'api_key';
-    cleanMessage = 'AI service API key is missing or invalid. Please check Settings > Secrets.';
+    cleanMessage = 'Gemini API key is missing or invalid. Add GEMINI_API_KEY in your .env file or server environment.';
   } else if (lower.includes('resource_exhausted') || lower.includes('quota') || statusCode === 429) {
     code = 'quota';
     statusCode = 429;
@@ -311,7 +311,11 @@ CRITICAL RULES:
 }
 
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, service: 'VyapaarVoice AI' });
+  res.json({
+    ok: true,
+    service: 'VyapaarVoice AI',
+    aiConfigured: Boolean(createGeminiClient()),
+  });
 });
 
 app.post('/api/voice/interpret', async (req, res) => {
@@ -332,7 +336,7 @@ app.post('/api/voice/interpret', async (req, res) => {
     if (!ai) {
       res.status(503).json({
         code: 'api_key',
-        error: 'Gemini API key is not configured on the server. Please add GEMINI_API_KEY in Settings > Secrets.',
+        error: 'Gemini API key is not configured on the server. Add GEMINI_API_KEY in your .env file or server environment.',
       });
       return;
     }
@@ -369,7 +373,7 @@ app.post('/api/voice/audio', async (req, res) => {
     if (!ai) {
       res.status(503).json({
         code: 'api_key',
-        error: 'Gemini API key is not configured on the server. Please add GEMINI_API_KEY in Settings > Secrets.',
+        error: 'Gemini API key is not configured on the server. Add GEMINI_API_KEY in your .env file or server environment.',
       });
       return;
     }

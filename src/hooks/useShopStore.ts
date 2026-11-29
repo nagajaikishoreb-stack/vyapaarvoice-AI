@@ -117,6 +117,7 @@ export function useShopStore() {
   const [authReady, setAuthReady] = useState(false);
   const [loadingData, setLoadingData] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [aiConfigured, setAiConfigured] = useState<boolean>(true);
 
   const [demoState, setDemoState] = useState<DemoState>(() => loadDemoState());
 
@@ -140,6 +141,26 @@ export function useShopStore() {
       }
     }
   }, [demoState, isCloudMode]);
+
+  // Check backend AI availability safely (boolean only, never touches secrets)
+  useEffect(() => {
+    let active = true;
+    fetch('/api/health', { headers: { Accept: 'application/json' } })
+      .then(async (res) => {
+        if (!res.ok) return;
+        const text = await res.text();
+        const parsed = safeParseJson<{ aiConfigured?: boolean }>(text);
+        if (active && parsed.ok && typeof parsed.value.aiConfigured === 'boolean') {
+          setAiConfigured(parsed.value.aiConfigured);
+        }
+      })
+      .catch(() => {
+        // Keep optimistic default if health check is temporarily unreachable
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Listen to Firebase Auth
   useEffect(() => {
@@ -774,6 +795,7 @@ export function useShopStore() {
     isCloudMode,
     loadingData,
     authError,
+    aiConfigured,
     profile,
     language,
     sales,
