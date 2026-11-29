@@ -1,0 +1,10 @@
+{
+  "name": "Remix VyapaarVoice AI",
+  "description": "Speak Your Business. Simplify Your Success. Voice-first smart business and expense management platform for Indian Kirana stores.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
